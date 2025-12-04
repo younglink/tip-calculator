@@ -36,6 +36,7 @@
 		A0F22F1E2BC93B4100AFA607 /* AmountView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A0F22F1D2BC93B4000AFA607 /* AmountView.swift */; };
 		AF6F80EA2EE051610028A77A /* String_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80E92EE051610028A77A /* String_Extension.swift */; };
 		AF6F80EE2EE073D70028A77A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */; };
+		AF6F80F12EE1DA0D0028A77A /* UIResponder_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -84,6 +85,7 @@
 		A0F22F1D2BC93B4000AFA607 /* AmountView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AmountView.swift; sourceTree = "<group>"; };
 		AF6F80E92EE051610028A77A /* String_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String_Extension.swift; sourceTree = "<group>"; };
 		AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
+		AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIResponder_Extension.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -140,11 +142,11 @@
 		A02A8C232ADE842B00A20AE6 /* tip-calculator */ = {
 			isa = PBXGroup;
 			children = (
+				A02A8C242ADE842B00A20AE6 /* AppDelegate.swift */,
 				A05A7AEE2C1C860D003BD633 /* View model */,
 				A0D375ED2BE4EA87005B3105 /* model */,
 				A05DE35F2B3F26980038A458 /* config */,
 				A05DE3642B3F270B0038A458 /* extension */,
-				A02A8C242ADE842B00A20AE6 /* AppDelegate.swift */,
 				A05DE3692B3F2BA90038A458 /* Factory */,
 				A05DE3542B3F1C840038A458 /* view */,
 				A02A8C262ADE842B00A20AE6 /* SceneDelegate.swift */,
@@ -215,6 +217,7 @@
 			isa = PBXGroup;
 			children = (
 				AF6F80E92EE051610028A77A /* String_Extension.swift */,
+				AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */,
 				A05DE3652B3F271C0038A458 /* UIColor_Extension.swift */,
 				A0F22F1B2BC852C100AFA607 /* UIView_Extension.swift */,
 			);
@@ -398,6 +401,7 @@
 				A05DE3632B3F26D50038A458 /* ThemeFont.swift in Sources */,
 				A02A8C272ADE842B00A20AE6 /* SceneDelegate.swift in Sources */,
 				A05DE3682B3F2BA10038A458 /* LabelFactory.swift in Sources */,
+				AF6F80F12EE1DA0D0028A77A /* UIResponder_Extension.swift in Sources */,
 				A0F22F1C2BC852C100AFA607 /* UIView_Extension.swift in Sources */,
 				A0D375EF2BE4EAD6005B3105 /* Tip.swift in Sources */,
 				A05DE35E2B3F1CD70038A458 /* SplitInputView.swift in Sources */,

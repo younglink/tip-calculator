@@ -28,6 +28,9 @@ class TipInputView: UIView {
         button.backgroundColor = ThemeColor.primary
         button.tintColor = .white
         button.addCornerRadius(radius: 8.0)
+        button.tapPublisher.sink { [unowned self] _ in
+            self.handleCustomTipButton()
+        }.store(in: &cancellables)
         return button
     }()
     
@@ -66,6 +69,28 @@ class TipInputView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
+    // MARK: - ACTIONS
+    private func handleCustomTipButton() {
+        let alertController = UIAlertController(
+            title: "Enter custom tip",
+            message: nil,
+            preferredStyle: .alert)
+        
+        alertController.addTextField { textField in
+            textField.keyboardType = .numberPad
+            textField.placeholder = "Make it generous!"
+            textField.autocorrectionType = .no
+        }
+        
+        alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
+        alertController.addAction(UIAlertAction(title: "OK", style: .default, handler: { [unowned self] _ in
+            guard let text = alertController.textFields?.first?.text, let value = Int(text) else { return }
+            self.tipSubject.send(.custom(value))
+        }))
+        parentViewController?.present(alertController, animated: true)
+    }
+    
+    // MARK: - UI HANDLING
     private func layout() {
         [headerView, buttonVStackView].forEach(addSubview(_:))
         buttonVStackView.snp.makeConstraints { make in

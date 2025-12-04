@@ -12,7 +12,7 @@ enum Tip {
     case tenPourcent
     case fifteenPourcent
     case twentyPourcent
-    case custom(value: Int)
+    case custom(_ value: Int)
     
     var stringValue: String {
         switch self {
