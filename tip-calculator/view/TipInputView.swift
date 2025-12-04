@@ -51,7 +51,7 @@ class TipInputView: UIView {
         return stackView
     }()
     
-    // MARK: - OBSERVERS
+    // MARK: - PUBLISHER
     private let tipSubject = CurrentValueSubject<Tip, Never>(.none)
     var valuePublisher: AnyPublisher<Tip, Never> {
         tipSubject.eraseToAnyPublisher()
@@ -63,6 +63,7 @@ class TipInputView: UIView {
     init() {
         super.init(frame: .zero)
         layout()
+        observe()
     }
     
     required init?(coder: NSCoder) {
@@ -90,6 +91,28 @@ class TipInputView: UIView {
         parentViewController?.present(alertController, animated: true)
     }
     
+    // MARK: - OBSERVERS
+    private func observe() {
+        tipSubject.sink { [unowned self] tip in
+            resetButtonsState()
+            switch tip {
+            case .tenPourcent:
+                tenPourcentTipButton.backgroundColor =
+                ThemeColor.secondary
+            case .fifteenPourcent:
+                fifteenPourcentTipButton.backgroundColor = ThemeColor.secondary
+            case .twentyPourcent:
+                twentyPourcentTipButton.backgroundColor = ThemeColor.secondary
+            case .custom(let value):
+                let text = NSMutableAttributedString(string: "\(value)$", attributes: [.font: ThemeFont.bold(ofSize: 20)])
+                text.addAttributes([.font : ThemeFont.bold(ofSize: 14)], range: NSMakeRange(text.length - 1, 1))
+                customTipButton.backgroundColor = ThemeColor.secondary
+                customTipButton.setAttributedTitle(text, for: .normal)
+            default: break
+            }
+        }.store(in: &cancellables)
+    }
+    
     // MARK: - UI HANDLING
     private func layout() {
         [headerView, buttonVStackView].forEach(addSubview(_:))
@@ -115,5 +138,13 @@ class TipInputView: UIView {
         button.setAttributedTitle(text, for: .normal)
         button.addTapPublisherForTip(tip, on: tipSubject).store(in: &cancellables)
         return button
+    }
+    
+    private func resetButtonsState() {
+        [ tenPourcentTipButton, fifteenPourcentTipButton, twentyPourcentTipButton, customTipButton ].forEach {
+            $0.backgroundColor = ThemeColor.primary
+        }
+        let text: NSAttributedString = NSMutableAttributedString(string: "Custom tip", attributes: [.font: ThemeFont.bold(ofSize: 20)])
+        customTipButton.setAttributedTitle(text, for: .normal)
     }
 }
