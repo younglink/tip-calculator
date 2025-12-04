@@ -6,6 +6,8 @@
 //
 
 import UIKit
+import Combine
+//import CombineCocoa
 
 class TipInputView: UIView {
  
@@ -16,9 +18,9 @@ class TipInputView: UIView {
         return view
     }()
     
-    private lazy var tenPourcentTipButton: UIButton = buildTipButton(tip: .tenPourcent)
-    private lazy var fifteenPourcentTipButton: UIButton = buildTipButton(tip: .fifteenPourcent)
-    private lazy var twentyPourcentTipButton: UIButton = buildTipButton(tip: .twentyPourcent)
+    private lazy var tenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .tenPourcent)
+    private lazy var fifteenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .fifteenPourcent)
+    private lazy var twentyPourcentTipButton: UIButton = buildDefinedTipButton(tip: .twentyPourcent)
     private lazy var customTipButton: UIButton = {
         let button = UIButton(type: .custom)
         button.setTitle("Custom tip", for: .normal)
@@ -46,6 +48,14 @@ class TipInputView: UIView {
         return stackView
     }()
     
+    // MARK: - OBSERVERS
+    private let tipSubject = CurrentValueSubject<Tip, Never>(.none)
+    var valuePublisher: AnyPublisher<Tip, Never> {
+        tipSubject.eraseToAnyPublisher()
+    }
+    
+    private var cancellables = Set<AnyCancellable>()
+    
     // MARK: - INITIALIZATION
     init() {
         super.init(frame: .zero)
@@ -69,7 +79,7 @@ class TipInputView: UIView {
         }
     }
     
-    private func buildTipButton(tip: Tip) -> UIButton {
+    private func buildDefinedTipButton(tip: Tip) -> UIButton {
         let button = UIButton(type: .custom)
         button.backgroundColor = ThemeColor.primary
         button.addCornerRadius(radius: 8.0)
@@ -78,6 +88,7 @@ class TipInputView: UIView {
             .foregroundColor : UIColor.white])
         text.addAttributes([.font : ThemeFont.bold(ofSize: 14)], range: NSMakeRange(2, 1))
         button.setAttributedTitle(text, for: .normal)
+        button.addTapPublisherForTip(tip, on: tipSubject).store(in: &cancellables)
         return button
     }
 }
