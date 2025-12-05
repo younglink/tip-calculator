@@ -42,7 +42,6 @@ class CalculatorVC: UIViewController {
     }
     
     private func bind() {
-        
         let input = CalculatorVM.Input(
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
@@ -51,12 +50,11 @@ class CalculatorVC: UIViewController {
         
         let output = calculatorVM.transform(input: input)
         
-        output.updateViewPublisher.sink { result in
-            print("totalTip: \(result.totalTip)")
+        output.updateViewPublisher.sink { [unowned self] result in
+            print("\ntotalTip: \(result.totalTip)")
             print("totalBill: \(result.totalBill)")
-            print("amountPerPerson: \(result.amountPerPerson)")
+            resultView.update(with: result)
         }.store(in: &cancellables)
-        
     }
 
     private func layout() {

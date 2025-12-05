@@ -10,17 +10,19 @@ import Combine
 import CombineCocoa
 
 class BillInputView: UIView {
- 
-    private let headerView: HeaderView = {
-        let view = HeaderView()
-        view.configure(topText: "Enter", bottomText: "your bill")
-        return view
-    }()
     
+    // MARK: - CONTAINERS
     private let textFieldContainerView: UIView = {
         let view = UIView()
         view.backgroundColor = .white
         view.addCornerRadius(radius: 8.0)
+        return view
+    }()
+    
+    // MARK: - VIEWS
+    private let headerView: HeaderView = {
+        let view = HeaderView()
+        view.configure(topText: "Enter", bottomText: "your bill")
         return view
     }()
     
@@ -48,9 +50,13 @@ class BillInputView: UIView {
             UIBarButtonItem(barButtonSystemItem: .flexibleSpace, target: nil, action: nil),
             doneButton
         ]
+        
+        textField.inputAccessoryView = toolBar
         return textField
     }()
     
+    
+    // MARK: - PUBLISHER
     private let billSubject: PassthroughSubject<Double, Never> = .init()
     var valuePublisher: AnyPublisher<Double, Never> {
         billSubject.removeDuplicates().eraseToAnyPublisher()
@@ -58,6 +64,7 @@ class BillInputView: UIView {
     
     private var cancellables = Set<AnyCancellable>()
     
+    // MARK: - INITIALIZATION
     init() {
         super.init(frame: .zero)
         layout()
@@ -101,6 +108,7 @@ class BillInputView: UIView {
         }
     }
     
+    // MARK: - ACTIONS
     @objc private func doneButtonTapped() {
         textField.endEditing(true)
     }

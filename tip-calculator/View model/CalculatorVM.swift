@@ -40,14 +40,18 @@ class CalculatorVM {
     }
     
     private func getTypeTotal(bill: Double, tip: Tip) -> Double {
-        let pourcent: Double = switch tip {
-            case .custom(let value): Double(value)
-            case .none: 0
-            case .tenPourcent: 0.1
-            case .fifteenPourcent: 0.15
-            case .twentyPourcent: 0.2
+        switch tip {
+        case .custom(let value):
+            Double(value)
+        case .none:
+            0
+        case .tenPourcent:
+            0.1 * bill
+        case .fifteenPourcent:
+            0.15 * bill
+        case .twentyPourcent:
+            0.2 * bill
         }
-        return bill * pourcent
     }
 }
  

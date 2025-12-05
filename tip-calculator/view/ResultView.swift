@@ -14,11 +14,9 @@ class ResultView: UIView {
         LabelFactory.build(text: "Total p/person", font: ThemeFont.demibold(ofSize: 18))
     }()
     
-    private let amoutPerPersonLabel: UILabel = {
+    private lazy var amoutPerPersonLabel: UILabel = {
         let label = UILabel()
-        let text = NSMutableAttributedString(string: "$0", attributes: [.font : ThemeFont.bold(ofSize: 48)])
-        text.addAttributes([.font : ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 1))
-        label.attributedText = text
+        label.attributedText = buildTotalPerPersonAttributedString(0)
         label.textAlignment = .center
         return label
     }()
@@ -64,6 +62,11 @@ class ResultView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
+    func update(with result: Result) {
+        amoutPerPersonLabel.attributedText = buildTotalPerPersonAttributedString(result.amountPerPerson)
+    }
+    
+    // MARK: - LAYOUT
     private func layout() {
         backgroundColor = .white
         addSubview(vStackView)
@@ -81,5 +84,11 @@ class ResultView: UIView {
         let view = UIView()
         view.heightAnchor.constraint(equalToConstant: height).isActive = true
         return view
+    }
+    
+    private func buildTotalPerPersonAttributedString(_ value: Double) -> NSMutableAttributedString {
+        let text = NSMutableAttributedString(string: "$\(value)", attributes: [.font : ThemeFont.bold(ofSize: 48)])
+        text.addAttributes([.font : ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 1))
+        return text
     }
 }
