@@ -50,6 +50,13 @@ class CalculatorVC: UIViewController {
         )
         
         let output = calculatorVM.transform(input: input)
+        
+        output.updateViewPublisher.sink { result in
+            print("totalTip: \(result.totalTip)")
+            print("totalBill: \(result.totalBill)")
+            print("amountPerPerson: \(result.amountPerPerson)")
+        }.store(in: &cancellables)
+        
     }
 
     private func layout() {

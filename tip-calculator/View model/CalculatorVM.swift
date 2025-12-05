@@ -21,25 +21,33 @@ class CalculatorVM {
     }
     
     private var cancellables = Set<AnyCancellable>()
+    
     func transform(input: Input) -> Output {
-        
-        input.billPublisher.sink { bill in
-            print("Bill: \(bill)")
-        }.store(in: &cancellables)
-        
-        input.tipPublisher.sink { tip in
-            print("Tip: \(tip)")
-        }.store(in: &cancellables)
-        
-        input.splitPublisher.sink { split in
-            print("Split: \(split)")
-        }.store(in: &cancellables)
-        
-        let result = Result(
-            amountPerPerson: 500,
-            totalBill: 1000,
-            totalTip: 50.0)
-        return Output(updateViewPublisher: Just(result).eraseToAnyPublisher())
+        let updateViewPublisher: AnyPublisher<Result, Never> = Publishers.CombineLatest3(
+            input.billPublisher,
+            input.tipPublisher,
+            input.splitPublisher)
+            .flatMap { [unowned self] (bill, tip, split) in
+                let totalTip: Double = getTypeTotal(bill: bill, tip: tip)
+                let totalBill: Double = bill + totalTip
+                let amountPerPerson: Double = totalBill / Double(split)
+                
+                let result = Result(amountPerPerson: amountPerPerson, totalBill: totalBill, totalTip: totalTip)
+                
+                return Just(result)
+            }.eraseToAnyPublisher()
+        return Output(updateViewPublisher: updateViewPublisher)
+    }
+    
+    private func getTypeTotal(bill: Double, tip: Tip) -> Double {
+        let pourcent: Double = switch tip {
+            case .custom(let value): Double(value)
+            case .none: 0
+            case .tenPourcent: 0.1
+            case .fifteenPourcent: 0.15
+            case .twentyPourcent: 0.2
+        }
+        return bill * pourcent
     }
 }
  
