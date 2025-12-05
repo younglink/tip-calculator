@@ -19,11 +19,6 @@ class AmountView: UIView {
         let label = UILabel()
         label.textAlignment = textAlignment
         label.textColor = ThemeColor.primary
-        
-        let text = NSMutableAttributedString(string: "$0", attributes: [.font : ThemeFont.bold(ofSize: 24)])
-        text.addAttributes([.font: ThemeFont.bold(ofSize: 16)], range: NSMakeRange(0, 1))
-        
-        label.attributedText = text
         return label
     }()
     
@@ -39,6 +34,7 @@ class AmountView: UIView {
         self.textAlignment = textAlignment
         super.init(frame: .zero)
         layout()
+        update(with: 0)
     }
     
     // MARK: - INITIALIZATION
@@ -51,5 +47,11 @@ class AmountView: UIView {
         vStackView.snp.makeConstraints { make in
             make.edges.equalToSuperview()
         }
+    }
+    
+    func update(with amount: Double) {
+        let text = NSMutableAttributedString(string: "$\(amount)", attributes: [.font : ThemeFont.bold(ofSize: 24)])
+        text.addAttributes([.font: ThemeFont.bold(ofSize: 16)], range: NSMakeRange(0, 1))
+        amountLabel.attributedText = text
     }
 }

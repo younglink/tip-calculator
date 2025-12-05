@@ -27,6 +27,9 @@ class ResultView: UIView {
         return view
     }()
     
+    private let totalBillAmountView: AmountView = AmountView(title: "Total bill", textAlignment: .left)
+    private let totalTipAmountView: AmountView = AmountView(title: "Total tip", textAlignment: .right)
+    
     // MARK: - CONTAINERS
     private lazy var vStackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [
@@ -42,12 +45,7 @@ class ResultView: UIView {
     }()
     
     private lazy var hStackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [
-            AmountView(title: "Total bill", textAlignment: .left),
-            UIView(),
-            AmountView(title: "Total tip", textAlignment: .right)
-        ])
-        stackView.axis = .horizontal
+        let stackView = UIStackView(arrangedSubviews: [totalBillAmountView, UIView(), totalTipAmountView])
         stackView.distribution = .fillEqually
         return stackView
     }()
@@ -64,6 +62,8 @@ class ResultView: UIView {
     
     func update(with result: Result) {
         amoutPerPersonLabel.attributedText = buildTotalPerPersonAttributedString(result.amountPerPerson)
+        totalBillAmountView.update(with: result.totalBill)
+        totalTipAmountView.update(with: result.totalTip)
     }
     
     // MARK: - LAYOUT

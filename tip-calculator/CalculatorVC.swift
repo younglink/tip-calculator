@@ -11,12 +11,14 @@ import Combine
 
 class CalculatorVC: UIViewController {
 
+    // MARK: - VIEWS
     private let logoView = LogoView()
     private let resultView = ResultView()
     private let billInputView = BillInputView()
     private let tipInputView = TipInputView()
     private let splitInputView = SplitInputView()
     
+    // MARK: - CONTAINERS
     private lazy var vStackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [
             logoView,
@@ -34,6 +36,7 @@ class CalculatorVC: UIViewController {
     private let calculatorVM = CalculatorVM()
     private var cancellables = Set<AnyCancellable>()
     
+    // MARK: - INITIALISATION
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
@@ -51,8 +54,6 @@ class CalculatorVC: UIViewController {
         let output = calculatorVM.transform(input: input)
         
         output.updateViewPublisher.sink { [unowned self] result in
-            print("\ntotalTip: \(result.totalTip)")
-            print("totalBill: \(result.totalBill)")
             resultView.update(with: result)
         }.store(in: &cancellables)
     }
