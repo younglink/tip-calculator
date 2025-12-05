@@ -53,8 +53,7 @@ class BillInputView: UIView {
     
     private let billSubject: PassthroughSubject<Double, Never> = .init()
     var valuePublisher: AnyPublisher<Double, Never> {
-        print(billSubject.values)
-        return billSubject.eraseToAnyPublisher()
+        billSubject.removeDuplicates().eraseToAnyPublisher()
     }
     
     private var cancellables = Set<AnyCancellable>()

@@ -46,7 +46,7 @@ class CalculatorVC: UIViewController {
         let input = CalculatorVM.Input(
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
-            splitPublisher: Just(10).eraseToAnyPublisher()
+            splitPublisher: splitInputView.valuePublisher
         )
         
         let output = calculatorVM.transform(input: input)

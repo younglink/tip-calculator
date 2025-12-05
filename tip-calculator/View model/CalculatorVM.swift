@@ -23,8 +23,16 @@ class CalculatorVM {
     private var cancellables = Set<AnyCancellable>()
     func transform(input: Input) -> Output {
         
+        input.billPublisher.sink { bill in
+            print("Bill: \(bill)")
+        }.store(in: &cancellables)
+        
         input.tipPublisher.sink { tip in
             print("Tip: \(tip)")
+        }.store(in: &cancellables)
+        
+        input.splitPublisher.sink { split in
+            print("Split: \(split)")
         }.store(in: &cancellables)
         
         let result = Result(

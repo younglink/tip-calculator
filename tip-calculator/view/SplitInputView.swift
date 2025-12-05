@@ -6,29 +6,36 @@
 //
 
 import UIKit
+import Combine
 
 class SplitInputView: UIView {
- 
+    
+    // MARK: - VIEWS
     private let headerView: HeaderView = {
         let view = HeaderView()
         view.configure(topText: "Split", bottomText: "the total")
         return view
     }()
     
-    private lazy var decrementButton: UIButton = buildButton(text: "-", corners: [.layerMinXMaxYCorner, .layerMinXMinYCorner])
-    private lazy var incrementButton: UIButton = buildButton(text: "+", corners: [.layerMaxXMaxYCorner, .layerMaxXMinYCorner])
+    private lazy var decrementButton: UIButton = UIButton.buildButton(text: "-", corners: [.layerMinXMaxYCorner, .layerMinXMinYCorner])
+    private lazy var incrementButton: UIButton = UIButton.buildButton(text: "+", corners: [.layerMaxXMaxYCorner, .layerMaxXMinYCorner])
     private lazy var quantityLabel: UILabel = LabelFactory.build(text: "1", font: ThemeFont.bold(ofSize: 20), backgroundColor: .white)
     
-    private lazy var stackView: UIStackView = {
-        let stackView = UIStackView(arrangedSubviews: [decrementButton, quantityLabel, incrementButton])
-        stackView.axis = .horizontal
-        stackView.spacing = 0
-        return stackView
-    }()
+    // MARK: - CONTAINERS
+    private lazy var stackView: UIStackView = UIStackView(arrangedSubviews: [decrementButton, quantityLabel, incrementButton])
     
+    // MARK: - PUBLISHER
+    private let splitSubject = CurrentValueSubject<Int, Never>(1)
+    var valuePublisher: AnyPublisher<Int, Never> {
+        splitSubject.removeDuplicates().eraseToAnyPublisher()
+    }
+    private var cancellables: Set<AnyCancellable> = []
+    
+    // MARK: - INITIALIZATION
     init() {
         super.init(frame: .zero)
         layout()
+        observe()
     }
     
     required init?(coder: NSCoder) {
@@ -55,12 +62,17 @@ class SplitInputView: UIView {
         }
     }
     
-    private func buildButton(text: String, corners: CACornerMask) -> UIButton {
-        let button = UIButton()
-        button.setTitle(text, for: .normal)
-        button.titleLabel?.font = ThemeFont.bold(ofSize: 20)
-        button.backgroundColor = ThemeColor.primary
-        button.addRoundedCorners(corners: corners, radius: 8.0)
-        return button
+    private func observe() {
+        incrementButton.tapPublisher.flatMap { [unowned self] _ in
+            Just(self.splitSubject.value + 1)
+        }.assign(to: \.value, on: splitSubject).store(in: &cancellables)
+         
+        decrementButton.tapPublisher.flatMap { [unowned self] _ in
+            Just(self.splitSubject.value == 1 ? 1 : self.splitSubject.value - 1)
+        }.assign(to: \.value, on: splitSubject).store(in: &cancellables)
+        
+        splitSubject.sink { [unowned self] split in
+            self.quantityLabel.text = split.stringValue
+        }.store(in: &cancellables)
     }
 }

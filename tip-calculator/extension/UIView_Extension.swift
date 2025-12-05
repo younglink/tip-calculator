@@ -33,11 +33,3 @@ extension UIView {
         layer.maskedCorners = [corners]
     }
 }
-
-extension UIButton {
-    func addTapPublisherForTip(_ tip: Tip, on tipSubject: CurrentValueSubject<Tip, Never>) -> AnyCancellable {
-        return self.tapPublisher.flatMap { _ in
-            Just<Tip>(tip)
-        }.assign(to: \.value, on: tipSubject)
-    }
-}

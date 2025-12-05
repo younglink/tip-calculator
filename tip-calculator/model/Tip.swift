@@ -7,7 +7,7 @@
 
 import UIKit
 
-enum Tip {
+enum Tip: Equatable {
     case none
     case tenPourcent
     case fifteenPourcent
@@ -20,7 +20,7 @@ enum Tip {
         case .tenPourcent: "10%"
         case .fifteenPourcent: "15%"
         case .twentyPourcent: "20%"
-        case .custom(let value): String(value) + "%"
+        case .custom(let value): value.stringValue + "$"
         }
     }
 }

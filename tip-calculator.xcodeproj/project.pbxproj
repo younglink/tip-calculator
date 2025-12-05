@@ -37,6 +37,8 @@
 		AF6F80EA2EE051610028A77A /* String_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80E92EE051610028A77A /* String_Extension.swift */; };
 		AF6F80EE2EE073D70028A77A /* LaunchScreen.storyboard in Resources */ = {isa = PBXBuildFile; fileRef = AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */; };
 		AF6F80F12EE1DA0D0028A77A /* UIResponder_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */; };
+		AF6F80F32EE2E1660028A77A /* UIButton_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */; };
+		AF6F80F52EE30F940028A77A /* Int_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F42EE30F840028A77A /* Int_Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -86,6 +88,8 @@
 		AF6F80E92EE051610028A77A /* String_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = String_Extension.swift; sourceTree = "<group>"; };
 		AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */ = {isa = PBXFileReference; lastKnownFileType = file.storyboard; path = LaunchScreen.storyboard; sourceTree = "<group>"; };
 		AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIResponder_Extension.swift; sourceTree = "<group>"; };
+		AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIButton_Extension.swift; sourceTree = "<group>"; };
+		AF6F80F42EE30F840028A77A /* Int_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int_Extension.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -216,7 +220,9 @@
 		A05DE3642B3F270B0038A458 /* extension */ = {
 			isa = PBXGroup;
 			children = (
+				AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */,
 				AF6F80E92EE051610028A77A /* String_Extension.swift */,
+				AF6F80F42EE30F840028A77A /* Int_Extension.swift */,
 				AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */,
 				A05DE3652B3F271C0038A458 /* UIColor_Extension.swift */,
 				A0F22F1B2BC852C100AFA607 /* UIView_Extension.swift */,
@@ -400,10 +406,12 @@
 				A02A8C252ADE842B00A20AE6 /* AppDelegate.swift in Sources */,
 				A05DE3632B3F26D50038A458 /* ThemeFont.swift in Sources */,
 				A02A8C272ADE842B00A20AE6 /* SceneDelegate.swift in Sources */,
+				AF6F80F32EE2E1660028A77A /* UIButton_Extension.swift in Sources */,
 				A05DE3682B3F2BA10038A458 /* LabelFactory.swift in Sources */,
 				AF6F80F12EE1DA0D0028A77A /* UIResponder_Extension.swift in Sources */,
 				A0F22F1C2BC852C100AFA607 /* UIView_Extension.swift in Sources */,
 				A0D375EF2BE4EAD6005B3105 /* Tip.swift in Sources */,
+				AF6F80F52EE30F940028A77A /* Int_Extension.swift in Sources */,
 				A05DE35E2B3F1CD70038A458 /* SplitInputView.swift in Sources */,
 				A05DE35C2B3F1CCB0038A458 /* TipInputView.swift in Sources */,
 				A0D375F12BE4EAF6005B3105 /* HeaderView.swift in Sources */,

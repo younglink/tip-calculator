@@ -22,12 +22,8 @@ class TipInputView: UIView {
     private lazy var fifteenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .fifteenPourcent)
     private lazy var twentyPourcentTipButton: UIButton = buildDefinedTipButton(tip: .twentyPourcent)
     private lazy var customTipButton: UIButton = {
-        let button = UIButton(type: .custom)
-        button.setTitle("Custom tip", for: .normal)
-        button.titleLabel?.font = ThemeFont.bold(ofSize: 20)
-        button.backgroundColor = ThemeColor.primary
-        button.tintColor = .white
-        button.addCornerRadius(radius: 8.0)
+        let button = UIButton.buildButton(text: "Custom tip", corners: CACornerMask.all())
+        button.titleLabel?.adjustsFontSizeToFitWidth = true
         button.tapPublisher.sink { [unowned self] _ in
             self.handleCustomTipButton()
         }.store(in: &cancellables)
@@ -54,7 +50,7 @@ class TipInputView: UIView {
     // MARK: - PUBLISHER
     private let tipSubject = CurrentValueSubject<Tip, Never>(.none)
     var valuePublisher: AnyPublisher<Tip, Never> {
-        tipSubject.eraseToAnyPublisher()
+        tipSubject.removeDuplicates().eraseToAnyPublisher()
     }
     
     private var cancellables = Set<AnyCancellable>()
@@ -103,8 +99,8 @@ class TipInputView: UIView {
                 fifteenPourcentTipButton.backgroundColor = ThemeColor.secondary
             case .twentyPourcent:
                 twentyPourcentTipButton.backgroundColor = ThemeColor.secondary
-            case .custom(let value):
-                let text = NSMutableAttributedString(string: "\(value)$", attributes: [.font: ThemeFont.bold(ofSize: 20)])
+            case .custom:
+                let text = NSMutableAttributedString(string: tip.stringValue, attributes: [.font: ThemeFont.bold(ofSize: 20)])
                 text.addAttributes([.font : ThemeFont.bold(ofSize: 14)], range: NSMakeRange(text.length - 1, 1))
                 customTipButton.backgroundColor = ThemeColor.secondary
                 customTipButton.setAttributedTitle(text, for: .normal)
@@ -128,9 +124,7 @@ class TipInputView: UIView {
     }
     
     private func buildDefinedTipButton(tip: Tip) -> UIButton {
-        let button = UIButton(type: .custom)
-        button.backgroundColor = ThemeColor.primary
-        button.addCornerRadius(radius: 8.0)
+        let button = UIButton.buildButton(text: "", corners: CACornerMask.all())
         let text = NSMutableAttributedString(string: tip.stringValue, attributes: [
             .font: ThemeFont.bold(ofSize: 20),
             .foregroundColor : UIColor.white])
