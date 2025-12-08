@@ -59,7 +59,6 @@ class CalculatorVC: UIViewController {
         // Do any additional setup after loading the view.
         layout()
         bind()
-        observe()
     }
 
     private func layout() {
@@ -94,6 +93,7 @@ class CalculatorVC: UIViewController {
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
             splitPublisher: splitInputView.valuePublisher,
+            viewPublisher: viewTapPublisher,
             logoViewPublisher: logoTapPublisher
         )
         
@@ -106,10 +106,8 @@ class CalculatorVC: UIViewController {
         output.resetCalculatorPublisher.sink { [unowned self] result in
             resetForm()
         }.store(in: &cancellables)
-    }
-
-    private func observe() {
-        viewTapPublisher.sink { [unowned self] in
+        
+        output.dismissKeyboardPublisher.sink { [unowned self] in
             view.endEditing(false)
         }.store(in: &cancellables)
     }

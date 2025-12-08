@@ -14,11 +14,13 @@ class CalculatorVM {
         let billPublisher: AnyPublisher<Double, Never>
         let tipPublisher: AnyPublisher<Tip, Never>
         let splitPublisher: AnyPublisher<Int, Never>
+        let viewPublisher: AnyPublisher<Void, Never>
         let logoViewPublisher: AnyPublisher<Void, Never>
     }
     
     struct Output {
         let updateViewPublisher: AnyPublisher<Result, Never>
+        let dismissKeyboardPublisher: AnyPublisher<Void, Never>
         let resetCalculatorPublisher: AnyPublisher<Void, Never>
     }
     
@@ -44,11 +46,13 @@ class CalculatorVM {
                 return Just(result)
             }.eraseToAnyPublisher()
         
+        let dismissKeyboardPublisher: AnyPublisher<Void, Never> = input.viewPublisher.eraseToAnyPublisher()
+        
         let resultCalculatorPublisher: AnyPublisher<Void, Never> = input.logoViewPublisher.handleEvents(receiveOutput: { [unowned self] _ in
             audioPlayService.playSound()
         }).eraseToAnyPublisher()
         
-        return Output(updateViewPublisher: updateViewPublisher, resetCalculatorPublisher: resultCalculatorPublisher)
+        return Output(updateViewPublisher: updateViewPublisher, dismissKeyboardPublisher: dismissKeyboardPublisher, resetCalculatorPublisher: resultCalculatorPublisher)
     }
     
     private func getTypeTotal(bill: Double, tip: Tip) -> Double {
