@@ -74,6 +74,11 @@ class BillInputView: UIView {
     required init?(coder: NSCoder) {
         fatalError("init(coder:) has not been implemented")
     }
+    
+    public func reset() {
+        textField.text = nil
+        billSubject.send(0)
+    }
 
     private func observe() {
         textField.textPublisher.sink { [unowned self] text in

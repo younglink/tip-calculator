@@ -66,6 +66,10 @@ class TipInputView: UIView {
         fatalError("init(coder:) has not been implemented")
     }
     
+    func reset() {
+        tipSubject.send(.none)
+    }
+    
     // MARK: - ACTIONS
     private func handleCustomTipButton() {
         let alertController = UIAlertController(

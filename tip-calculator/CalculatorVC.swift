@@ -104,7 +104,7 @@ class CalculatorVC: UIViewController {
         }.store(in: &cancellables)
         
         output.resetCalculatorPublisher.sink { [unowned self] result in
-            print("RESET")
+            resetForm()
         }.store(in: &cancellables)
     }
 
@@ -115,7 +115,24 @@ class CalculatorVC: UIViewController {
     }
     
     private func resetForm() {
-        print("RESET")
+        billInputView.reset()
+        tipInputView.reset()
+        splitInputView.reset()
+        
+        UIView.animate(
+            withDuration: 0.1,
+            delay: 0,
+            usingSpringWithDamping: 1.0,
+            initialSpringVelocity: 0.5,
+            options: .curveEaseInOut,
+            animations: {
+                self.logoView.transform = .init(scaleX: 1.3, y: 1.3)
+            },
+            completion: { _ in
+                UIView.animate(withDuration: 0.1) {
+                    self.logoView.transform = .identity
+                }
+            })
     }
 }
 
