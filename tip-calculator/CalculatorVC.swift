@@ -36,26 +36,30 @@ class CalculatorVC: UIViewController {
     private let calculatorVM = CalculatorVM()
     private var cancellables = Set<AnyCancellable>()
     
+    // MARK: - PUBLISHERS
+    private lazy var viewTapPublisher: AnyPublisher<Void, Never> = {
+        let tapGesture = UITapGestureRecognizer()
+        view.addGestureRecognizer(tapGesture)
+        return tapGesture.tapPublisher.flatMap { _ in
+            Just(())
+        }.eraseToAnyPublisher()
+    }()
+    
+    private lazy var logoTapPublisher: AnyPublisher<Void, Never> = {
+        let tapGesture = UITapGestureRecognizer()
+        logoView.addGestureRecognizer(tapGesture)
+        return tapGesture.tapPublisher.flatMap { _ in
+            Just(())
+        }.eraseToAnyPublisher()
+    }()
+    
     // MARK: - INITIALISATION
     override func viewDidLoad() {
         super.viewDidLoad()
         // Do any additional setup after loading the view.
         layout()
         bind()
-    }
-    
-    private func bind() {
-        let input = CalculatorVM.Input(
-            billPublisher: billInputView.valuePublisher,
-            tipPublisher: tipInputView.valuePublisher,
-            splitPublisher: splitInputView.valuePublisher
-        )
-        
-        let output = calculatorVM.transform(input: input)
-        
-        output.updateViewPublisher.sink { [unowned self] result in
-            resultView.update(with: result)
-        }.store(in: &cancellables)
+        observe()
     }
 
     private func layout() {
@@ -84,6 +88,34 @@ class CalculatorVC: UIViewController {
             make.height.equalTo(56)
         }
     }
+    
+    private func bind() {
+        let input = CalculatorVM.Input(
+            billPublisher: billInputView.valuePublisher,
+            tipPublisher: tipInputView.valuePublisher,
+            splitPublisher: splitInputView.valuePublisher
+        )
+        
+        let output = calculatorVM.transform(input: input)
+        
+        output.updateViewPublisher.sink { [unowned self] result in
+            resultView.update(with: result)
+        }.store(in: &cancellables)
+    }
 
+    private func observe() {
+        viewTapPublisher.sink { [unowned self] in
+            print("DISMISS")
+            view.endEditing(false)
+        }.store(in: &cancellables)
+        
+        logoTapPublisher.sink { [unowned self] in
+            resetForm()
+        }.store(in: &cancellables)
+    }
+    
+    private func resetForm() {
+        print("RESET")
+    }
 }
 

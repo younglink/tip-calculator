@@ -47,6 +47,7 @@ class LogoView: UIView {
         return view
     }()
     
+    // MARK: - INITIALISATION
     init() {
         super.init(frame: .zero)
         layout()
