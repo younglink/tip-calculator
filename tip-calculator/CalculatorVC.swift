@@ -93,7 +93,8 @@ class CalculatorVC: UIViewController {
         let input = CalculatorVM.Input(
             billPublisher: billInputView.valuePublisher,
             tipPublisher: tipInputView.valuePublisher,
-            splitPublisher: splitInputView.valuePublisher
+            splitPublisher: splitInputView.valuePublisher,
+            logoViewPublisher: logoTapPublisher
         )
         
         let output = calculatorVM.transform(input: input)
@@ -101,16 +102,15 @@ class CalculatorVC: UIViewController {
         output.updateViewPublisher.sink { [unowned self] result in
             resultView.update(with: result)
         }.store(in: &cancellables)
+        
+        output.resetCalculatorPublisher.sink { [unowned self] result in
+            print("RESET")
+        }.store(in: &cancellables)
     }
 
     private func observe() {
         viewTapPublisher.sink { [unowned self] in
-            print("DISMISS")
             view.endEditing(false)
-        }.store(in: &cancellables)
-        
-        logoTapPublisher.sink { [unowned self] in
-            resetForm()
         }.store(in: &cancellables)
     }
     

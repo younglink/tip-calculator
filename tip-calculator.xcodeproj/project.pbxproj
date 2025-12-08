@@ -149,6 +149,7 @@
 			isa = PBXGroup;
 			children = (
 				A02A8C242ADE842B00A20AE6 /* AppDelegate.swift */,
+				A02A8C282ADE842B00A20AE6 /* CalculatorVC.swift */,
 				A05A7AEE2C1C860D003BD633 /* View model */,
 				A0D375ED2BE4EA87005B3105 /* model */,
 				A05DE35F2B3F26980038A458 /* config */,
@@ -156,7 +157,6 @@
 				A05DE3692B3F2BA90038A458 /* Factory */,
 				A05DE3542B3F1C840038A458 /* view */,
 				A02A8C262ADE842B00A20AE6 /* SceneDelegate.swift */,
-				A02A8C282ADE842B00A20AE6 /* CalculatorVC.swift */,
 				AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */,
 				A02A8C2D2ADE842E00A20AE6 /* Assets.xcassets */,
 				A02A8C322ADE842E00A20AE6 /* Info.plist */,
