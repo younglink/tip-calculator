@@ -22,7 +22,12 @@ class CalculatorVM {
         let resetCalculatorPublisher: AnyPublisher<Void, Never>
     }
     
+    private var audioPlayService: AudioPlayerService
     private var cancellables = Set<AnyCancellable>()
+    
+    init(audioPlayService: AudioPlayerService = DefaultAudioPlayer()) {
+        self.audioPlayService = audioPlayService
+    }
     
     func transform(input: Input) -> Output {
         let updateViewPublisher: AnyPublisher<Result, Never> = Publishers.CombineLatest3(
@@ -39,7 +44,10 @@ class CalculatorVM {
                 return Just(result)
             }.eraseToAnyPublisher()
         
-        let resultCalculatorPublisher: AnyPublisher<Void, Never> = input.logoViewPublisher
+        let resultCalculatorPublisher: AnyPublisher<Void, Never> = input.logoViewPublisher.handleEvents(receiveOutput: { [unowned self] _ in
+            audioPlayService.playSound()
+        }).eraseToAnyPublisher()
+        
         return Output(updateViewPublisher: updateViewPublisher, resetCalculatorPublisher: resultCalculatorPublisher)
     }
     

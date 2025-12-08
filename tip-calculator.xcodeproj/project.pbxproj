@@ -40,6 +40,8 @@
 		AF6F80F32EE2E1660028A77A /* UIButton_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */; };
 		AF6F80F52EE30F940028A77A /* Int_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F42EE30F840028A77A /* Int_Extension.swift */; };
 		AF6F80F72EE6CE700028A77A /* Double_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F62EE6CE650028A77A /* Double_Extension.swift */; };
+		AF6F80FC2EE7211E0028A77A /* click.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AF6F80FB2EE7211E0028A77A /* click.m4a */; };
+		AF6F80FF2EE7218C0028A77A /* AudioPlayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -92,6 +94,8 @@
 		AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIButton_Extension.swift; sourceTree = "<group>"; };
 		AF6F80F42EE30F840028A77A /* Int_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int_Extension.swift; sourceTree = "<group>"; };
 		AF6F80F62EE6CE650028A77A /* Double_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Double_Extension.swift; sourceTree = "<group>"; };
+		AF6F80FB2EE7211E0028A77A /* click.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = click.m4a; sourceTree = "<group>"; };
+		AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerService.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -148,13 +152,15 @@
 		A02A8C232ADE842B00A20AE6 /* tip-calculator */ = {
 			isa = PBXGroup;
 			children = (
+				AF6F80FD2EE7215B0028A77A /* service */,
+				AF6F80FA2EE720F70028A77A /* ressource */,
 				A02A8C242ADE842B00A20AE6 /* AppDelegate.swift */,
 				A02A8C282ADE842B00A20AE6 /* CalculatorVC.swift */,
-				A05A7AEE2C1C860D003BD633 /* View model */,
+				A05A7AEE2C1C860D003BD633 /* view model */,
 				A0D375ED2BE4EA87005B3105 /* model */,
 				A05DE35F2B3F26980038A458 /* config */,
 				A05DE3642B3F270B0038A458 /* extension */,
-				A05DE3692B3F2BA90038A458 /* Factory */,
+				A05DE3692B3F2BA90038A458 /* factory */,
 				A05DE3542B3F1C840038A458 /* view */,
 				A02A8C262ADE842B00A20AE6 /* SceneDelegate.swift */,
 				AF6F80ED2EE073D70028A77A /* LaunchScreen.storyboard */,
@@ -188,12 +194,12 @@
 			name = Frameworks;
 			sourceTree = "<group>";
 		};
-		A05A7AEE2C1C860D003BD633 /* View model */ = {
+		A05A7AEE2C1C860D003BD633 /* view model */ = {
 			isa = PBXGroup;
 			children = (
 				A05A7AEF2C1C8631003BD633 /* CalculatorVM.swift */,
 			);
-			path = "View model";
+			path = "view model";
 			sourceTree = "<group>";
 		};
 		A05DE3542B3F1C840038A458 /* view */ = {
@@ -233,12 +239,12 @@
 			path = extension;
 			sourceTree = "<group>";
 		};
-		A05DE3692B3F2BA90038A458 /* Factory */ = {
+		A05DE3692B3F2BA90038A458 /* factory */ = {
 			isa = PBXGroup;
 			children = (
 				A05DE3672B3F2BA10038A458 /* LabelFactory.swift */,
 			);
-			path = Factory;
+			path = factory;
 			sourceTree = "<group>";
 		};
 		A0D375ED2BE4EA87005B3105 /* model */ = {
@@ -248,6 +254,22 @@
 				A05A7AF12C1C87F7003BD633 /* Result.swift */,
 			);
 			path = model;
+			sourceTree = "<group>";
+		};
+		AF6F80FA2EE720F70028A77A /* ressource */ = {
+			isa = PBXGroup;
+			children = (
+				AF6F80FB2EE7211E0028A77A /* click.m4a */,
+			);
+			path = ressource;
+			sourceTree = "<group>";
+		};
+		AF6F80FD2EE7215B0028A77A /* service */ = {
+			isa = PBXGroup;
+			children = (
+				AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */,
+			);
+			path = service;
 			sourceTree = "<group>";
 		};
 /* End PBXGroup section */
@@ -370,6 +392,7 @@
 			isa = PBXResourcesBuildPhase;
 			buildActionMask = 2147483647;
 			files = (
+				AF6F80FC2EE7211E0028A77A /* click.m4a in Resources */,
 				AF6F80EE2EE073D70028A77A /* LaunchScreen.storyboard in Resources */,
 				A02A8C2E2ADE842E00A20AE6 /* Assets.xcassets in Resources */,
 			);
@@ -407,6 +430,7 @@
 				A05DE35A2B3F1CB20038A458 /* BillInputView.swift in Sources */,
 				A05DE3582B3F1CA70038A458 /* ResultView.swift in Sources */,
 				A02A8C252ADE842B00A20AE6 /* AppDelegate.swift in Sources */,
+				AF6F80FF2EE7218C0028A77A /* AudioPlayerService.swift in Sources */,
 				A05DE3632B3F26D50038A458 /* ThemeFont.swift in Sources */,
 				A02A8C272ADE842B00A20AE6 /* SceneDelegate.swift in Sources */,
 				AF6F80F32EE2E1660028A77A /* UIButton_Extension.swift in Sources */,
