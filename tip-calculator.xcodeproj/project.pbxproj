@@ -39,6 +39,7 @@
 		AF6F80F12EE1DA0D0028A77A /* UIResponder_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */; };
 		AF6F80F32EE2E1660028A77A /* UIButton_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */; };
 		AF6F80F52EE30F940028A77A /* Int_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F42EE30F840028A77A /* Int_Extension.swift */; };
+		AF6F80F72EE6CE700028A77A /* Double_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F62EE6CE650028A77A /* Double_Extension.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -90,6 +91,7 @@
 		AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIResponder_Extension.swift; sourceTree = "<group>"; };
 		AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = UIButton_Extension.swift; sourceTree = "<group>"; };
 		AF6F80F42EE30F840028A77A /* Int_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Int_Extension.swift; sourceTree = "<group>"; };
+		AF6F80F62EE6CE650028A77A /* Double_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Double_Extension.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -221,6 +223,7 @@
 			isa = PBXGroup;
 			children = (
 				AF6F80F22EE2E15B0028A77A /* UIButton_Extension.swift */,
+				AF6F80F62EE6CE650028A77A /* Double_Extension.swift */,
 				AF6F80E92EE051610028A77A /* String_Extension.swift */,
 				AF6F80F42EE30F840028A77A /* Int_Extension.swift */,
 				AF6F80F02EE1D9FE0028A77A /* UIResponder_Extension.swift */,
@@ -415,6 +418,7 @@
 				A05DE35E2B3F1CD70038A458 /* SplitInputView.swift in Sources */,
 				A05DE35C2B3F1CCB0038A458 /* TipInputView.swift in Sources */,
 				A0D375F12BE4EAF6005B3105 /* HeaderView.swift in Sources */,
+				AF6F80F72EE6CE700028A77A /* Double_Extension.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};

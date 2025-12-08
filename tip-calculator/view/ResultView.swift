@@ -87,7 +87,7 @@ class ResultView: UIView {
     }
     
     private func buildTotalPerPersonAttributedString(_ value: Double) -> NSMutableAttributedString {
-        let text = NSMutableAttributedString(string: "$\(value)", attributes: [.font : ThemeFont.bold(ofSize: 48)])
+        let text = NSMutableAttributedString(string: value.currencyFormat, attributes: [.font : ThemeFont.bold(ofSize: 48)])
         text.addAttributes([.font : ThemeFont.bold(ofSize: 24)], range: NSMakeRange(0, 1))
         return text
     }

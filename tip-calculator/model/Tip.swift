@@ -20,7 +20,7 @@ enum Tip: Equatable {
         case .tenPourcent: "10%"
         case .fifteenPourcent: "15%"
         case .twentyPourcent: "20%"
-        case .custom(let value): value.stringValue + "$"
+        case .custom(let value): value.stringValue + "€"
         }
     }
 }

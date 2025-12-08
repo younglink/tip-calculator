@@ -50,7 +50,7 @@ class AmountView: UIView {
     }
     
     func update(with amount: Double) {
-        let text = NSMutableAttributedString(string: "$\(amount)", attributes: [.font : ThemeFont.bold(ofSize: 24)])
+        let text = NSMutableAttributedString(string: amount.currencyFormat, attributes: [.font : ThemeFont.bold(ofSize: 24)])
         text.addAttributes([.font: ThemeFont.bold(ofSize: 16)], range: NSMakeRange(0, 1))
         amountLabel.attributedText = text
     }
