@@ -97,8 +97,7 @@ class TipInputView: UIView {
             resetButtonsState()
             switch tip {
             case .tenPourcent:
-                tenPourcentTipButton.backgroundColor =
-                ThemeColor.secondary
+                tenPourcentTipButton.backgroundColor = ThemeColor.secondary
             case .fifteenPourcent:
                 fifteenPourcentTipButton.backgroundColor = ThemeColor.secondary
             case .twentyPourcent:

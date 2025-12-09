@@ -208,12 +208,12 @@
 		A05DE3542B3F1C840038A458 /* view */ = {
 			isa = PBXGroup;
 			children = (
-				A0F22F1D2BC93B4000AFA607 /* AmountView.swift */,
 				A05DE3552B3F1C980038A458 /* LogoView.swift */,
 				A05DE3572B3F1CA70038A458 /* ResultView.swift */,
+				A0F22F1D2BC93B4000AFA607 /* AmountView.swift */,
 				A05DE3592B3F1CB20038A458 /* BillInputView.swift */,
-				A05DE35D2B3F1CD70038A458 /* SplitInputView.swift */,
 				A05DE35B2B3F1CCB0038A458 /* TipInputView.swift */,
+				A05DE35D2B3F1CD70038A458 /* SplitInputView.swift */,
 				A0D375F02BE4EAF6005B3105 /* HeaderView.swift */,
 			);
 			path = view;
