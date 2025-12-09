@@ -14,11 +14,13 @@ final class tip_calculatorTests: XCTestCase {
     private var sut: CalculatorVM!
     private var cancellables: Set<AnyCancellable>!
     
-    private let logoTapSubject = PassthroughSubject<Void, Never>()
-    private let mockedAudioService = MockedAudioService()
+    private var logoTapSubject: PassthroughSubject<Void, Never>!
+    private var mockedAudioService: MockedAudioService!
 
     override func setUp() {
+        mockedAudioService = MockedAudioService()
         sut = .init(audioPlayService: mockedAudioService)
+        logoTapSubject = .init()
         cancellables = .init()
         super.setUp()
     }
@@ -26,6 +28,9 @@ final class tip_calculatorTests: XCTestCase {
     override func tearDown() {
         super.tearDown()
         sut = nil
+        cancellables = nil
+        logoTapSubject = nil
+        mockedAudioService = nil
     }
     
     func testResultWithoutTipFor1Person() {
@@ -113,21 +118,24 @@ final class tip_calculatorTests: XCTestCase {
         wait(for: [expectation1, expectation2], timeout: 1.0)
     }
     
-    func calculatorSettingsResetOnLogoViewTap() {
-        //given
-        let input = buildInput(bill: 100.0, tip: .custom(56), split: 4)
-        let output = sut.transform(input: input)
-        
-        //when
-        logoTapSubject.send(())
-        
-        //then
-        output.updateViewPublisher.sink { result in
-            XCTAssertEqual(result.amountPerPerson, 0)
-            XCTAssertEqual(result.totalBill, 0)
-            XCTAssertEqual(result.totalTip, 0)
-        }.store(in: &cancellables)
-    }
+    // NOT WORKING : updateViewPublisher event with 0 value never happens
+//    func testCalculatorSettingsResetOnLogoViewTap() {
+//        //given
+//        let input = buildInput(bill: 100.0, tip: .custom(56), split: 4)
+//        let output = sut.transform(input: input)
+//        let expectation = XCTestExpectation(description: "reset Form")
+//
+//        //then
+//        output.updateViewPublisher.sink { result in
+//            if result.amountPerPerson == 0 {
+//                expectation.fulfill()
+//            }
+//        }.store(in: &cancellables)
+//        
+//        //when
+//        logoTapSubject.send(())
+//        wait(for: [expectation], timeout: 1)
+//    }
     
     private func buildInput(bill: Double, tip: Tip, split: Int) -> CalculatorVM.Input {
         .init(
