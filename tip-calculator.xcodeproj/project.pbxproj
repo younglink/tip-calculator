@@ -42,6 +42,7 @@
 		AF6F80F72EE6CE700028A77A /* Double_Extension.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80F62EE6CE650028A77A /* Double_Extension.swift */; };
 		AF6F80FC2EE7211E0028A77A /* click.m4a in Resources */ = {isa = PBXBuildFile; fileRef = AF6F80FB2EE7211E0028A77A /* click.m4a */; };
 		AF6F80FF2EE7218C0028A77A /* AudioPlayerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */; };
+		AF6F81012EE86F5A0028A77A /* tip_calculatorSnapshotTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF6F81002EE86F4B0028A77A /* tip_calculatorSnapshotTests.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -96,6 +97,7 @@
 		AF6F80F62EE6CE650028A77A /* Double_Extension.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Double_Extension.swift; sourceTree = "<group>"; };
 		AF6F80FB2EE7211E0028A77A /* click.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = click.m4a; sourceTree = "<group>"; };
 		AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerService.swift; sourceTree = "<group>"; };
+		AF6F81002EE86F4B0028A77A /* tip_calculatorSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tip_calculatorSnapshotTests.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -173,6 +175,7 @@
 		A02A8C3A2ADE842E00A20AE6 /* tip-calculatorTests */ = {
 			isa = PBXGroup;
 			children = (
+				AF6F81002EE86F4B0028A77A /* tip_calculatorSnapshotTests.swift */,
 				A02A8C3B2ADE842E00A20AE6 /* tip_calculatorTests.swift */,
 			);
 			path = "tip-calculatorTests";
@@ -451,6 +454,7 @@
 			buildActionMask = 2147483647;
 			files = (
 				A02A8C3C2ADE842E00A20AE6 /* tip_calculatorTests.swift in Sources */,
+				AF6F81012EE86F5A0028A77A /* tip_calculatorSnapshotTests.swift in Sources */,
 			);
 			runOnlyForDeploymentPostprocessing = 0;
 		};
