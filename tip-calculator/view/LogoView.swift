@@ -50,6 +50,7 @@ class LogoView: UIView {
     // MARK: - INITIALISATION
     init() {
         super.init(frame: .zero)
+        accessibilityIdentifier = ScreenIdentifier.LogoView.logoView.rawValue
         layout()
     }
     

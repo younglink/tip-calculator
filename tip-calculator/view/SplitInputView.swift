@@ -34,6 +34,9 @@ class SplitInputView: UIView {
     // MARK: - INITIALIZATION
     init() {
         super.init(frame: .zero)
+        decrementButton.accessibilityIdentifier = ScreenIdentifier.SplitInputView.decrementButton.rawValue
+        incrementButton.accessibilityIdentifier = ScreenIdentifier.SplitInputView.incrementButton.rawValue
+        quantityLabel.accessibilityIdentifier = ScreenIdentifier.SplitInputView.quantityValueLabel.rawValue
         layout()
         observe()
     }
