@@ -14,10 +14,11 @@ class ResultView: UIView {
         LabelFactory.build(text: "Total p/person", font: ThemeFont.demibold(ofSize: 18))
     }()
     
-    private lazy var amoutPerPersonLabel: UILabel = {
+    private lazy var amountPerPersonLabel: UILabel = {
         let label = UILabel()
         label.attributedText = buildTotalPerPersonAttributedString(0)
         label.textAlignment = .center
+        label.accessibilityIdentifier = ScreenIdentifier.ResultView.totalAmountPerPersonValueLabel.rawValue
         return label
     }()
     
@@ -27,14 +28,14 @@ class ResultView: UIView {
         return view
     }()
     
-    private let totalBillAmountView: AmountView = AmountView(title: "Total bill", textAlignment: .left)
-    private let totalTipAmountView: AmountView = AmountView(title: "Total tip", textAlignment: .right)
+    private let totalBillAmountView: AmountView = AmountView(title: "Total bill", textAlignment: .left, accessibilityIdentifier: .totalBillValueLabel)
+    private let totalTipAmountView: AmountView = AmountView(title: "Total tip", textAlignment: .right, accessibilityIdentifier: .totalTipAmountLabel)
     
     // MARK: - CONTAINERS
     private lazy var vStackView: UIStackView = {
         let stackView = UIStackView(arrangedSubviews: [
             headerLabel,
-            amoutPerPersonLabel,
+            amountPerPersonLabel,
             horizontalLineView,
             buildSpacerView(height: 0),
             hStackView
@@ -61,7 +62,7 @@ class ResultView: UIView {
     }
     
     func update(with result: Result) {
-        amoutPerPersonLabel.attributedText = buildTotalPerPersonAttributedString(result.amountPerPerson)
+        amountPerPersonLabel.attributedText = buildTotalPerPersonAttributedString(result.amountPerPerson)
         totalBillAmountView.update(with: result.totalBill)
         totalTipAmountView.update(with: result.totalTip)
     }

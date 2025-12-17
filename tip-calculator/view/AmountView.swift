@@ -12,6 +12,7 @@ class AmountView: UIView {
        // MARK: - VIEWS
     private let title: String
     private let textAlignment: NSTextAlignment
+    private let amountLabelAccessibilityIdentifier: String
     
     private lazy var titleLabel: UILabel = LabelFactory.build(text: title, font: ThemeFont.regular(ofSize: 18), textAlignment: textAlignment)
     
@@ -19,6 +20,7 @@ class AmountView: UIView {
         let label = UILabel()
         label.textAlignment = textAlignment
         label.textColor = ThemeColor.primary
+        label.accessibilityIdentifier = amountLabelAccessibilityIdentifier
         return label
     }()
     
@@ -29,9 +31,10 @@ class AmountView: UIView {
         return stackView
     }()
     
-    init(title: String, textAlignment: NSTextAlignment) {
+    init(title: String, textAlignment: NSTextAlignment, accessibilityIdentifier: ScreenIdentifier.ResultView) {
         self.title = title
         self.textAlignment = textAlignment
+        self.amountLabelAccessibilityIdentifier = accessibilityIdentifier.rawValue
         super.init(frame: .zero)
         layout()
         update(with: 0)
