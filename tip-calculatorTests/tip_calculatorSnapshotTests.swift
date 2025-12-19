@@ -81,6 +81,7 @@ final class tip_calculatorSnapshotTests: XCTestCase {
         let button = view.allSubViewsOf(type: UIButton.self).first
         button?.sendActions(for: .touchUpInside)
         // then
+        SnapshotTesting.diffTool = "ksdiff"
         assertSnapshot(of: view, as: .image(size: size))
     }
     

@@ -18,16 +18,16 @@ class TipInputView: UIView {
         return view
     }()
     
-    private lazy var tenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .tenPourcent, accessibilityIdentifier: ScreenIdentifier.tipInputView.tenPercentButton.rawValue)
-    private lazy var fifteenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .fifteenPourcent, accessibilityIdentifier: ScreenIdentifier.tipInputView.fifteenPercentButton.rawValue)
-    private lazy var twentyPourcentTipButton: UIButton = buildDefinedTipButton(tip: .twentyPourcent, accessibilityIdentifier: ScreenIdentifier.tipInputView.twentyPercentButton.rawValue)
+    private lazy var tenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .tenPourcent, accessibilityIdentifier: ScreenIdentifier.TipInputView.tenPercentButton.rawValue)
+    private lazy var fifteenPourcentTipButton: UIButton = buildDefinedTipButton(tip: .fifteenPourcent, accessibilityIdentifier: ScreenIdentifier.TipInputView.fifteenPercentButton.rawValue)
+    private lazy var twentyPourcentTipButton: UIButton = buildDefinedTipButton(tip: .twentyPourcent, accessibilityIdentifier: ScreenIdentifier.TipInputView.twentyPercentButton.rawValue)
     private lazy var customTipButton: UIButton = {
         let button = UIButton.buildButton(text: "Custom tip", corners: CACornerMask.all())
         button.titleLabel?.adjustsFontSizeToFitWidth = true
         button.tapPublisher.sink { [unowned self] _ in
             self.handleCustomTipButton()
         }.store(in: &cancellables)
-        button.accessibilityIdentifier = ScreenIdentifier.tipInputView.customTipButton.rawValue
+        button.accessibilityIdentifier = ScreenIdentifier.TipInputView.customTipButton.rawValue
         return button
     }()
     

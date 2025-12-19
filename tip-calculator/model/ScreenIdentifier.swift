@@ -21,11 +21,12 @@ enum ScreenIdentifier {
         case textfield
     }
     
-    enum tipInputView: String {
+    enum TipInputView: String {
         case tenPercentButton
         case fifteenPercentButton
         case twentyPercentButton
         case customTipButton
+        case customTipAlertTextfield
     }
     
     enum SplitInputView: String {
