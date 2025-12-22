@@ -66,6 +66,27 @@ final class tip_calculatorUITests: XCTestCase {
         XCTAssertEqual(screen.totalBillValueLabel.label, "€115")
         XCTAssertEqual(screen.totalTipAmountValueLabel.label, "€15")
     }
+        
+    func testCustomTipAndSplitBillBy2() {
+        screen.enterBill(300)
+        screen.selectTip(.custom(value: 200))
+        screen.tapIncrementButton(nbOfTaps: 1)
+        XCTAssertEqual(screen.totalAmountPerPersonValueLabel.label, "€250")
+        XCTAssertEqual(screen.totalBillValueLabel.label, "€500")
+        XCTAssertEqual(screen.totalTipAmountValueLabel.label, "€200")
+    }
     
+    func testResetButton() {
+        screen.enterBill(300)
+        screen.selectTip(.custom(value: 200))
+        screen.tapIncrementButton(nbOfTaps: 1)
+        screen.tapLogoView()
+        XCTAssertEqual(screen.totalAmountPerPersonValueLabel.label, "€0")
+        XCTAssertEqual(screen.totalBillValueLabel.label, "€0")
+        XCTAssertEqual(screen.totalTipAmountValueLabel.label, "€0")
+        XCTAssertEqual(screen.billInputViewTextField.label, "")
+        XCTAssertEqual(screen.customTipButton.label, "Custom tip")
+        XCTAssertEqual(screen.splitValueLabel.label, "1")
+    }
 }
 

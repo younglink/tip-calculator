@@ -82,6 +82,7 @@ class TipInputView: UIView {
             textField.keyboardType = .numberPad
             textField.placeholder = "Make it generous!"
             textField.autocorrectionType = .no
+            textField.accessibilityIdentifier = ScreenIdentifier.TipInputView.customTipAlertTextfield.rawValue
         }
         
         alertController.addAction(UIAlertAction(title: "Cancel", style: .cancel))
