@@ -100,6 +100,7 @@
 		AF6F80FB2EE7211E0028A77A /* click.m4a */ = {isa = PBXFileReference; lastKnownFileType = file; path = click.m4a; sourceTree = "<group>"; };
 		AF6F80FE2EE721830028A77A /* AudioPlayerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioPlayerService.swift; sourceTree = "<group>"; };
 		AF6F81002EE86F4B0028A77A /* tip_calculatorSnapshotTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = tip_calculatorSnapshotTests.swift; sourceTree = "<group>"; };
+		AFAAE8462F0FCAAA006EF4C2 /* Readme.md */ = {isa = PBXFileReference; lastKnownFileType = net.daringfireball.markdown; path = Readme.md; sourceTree = "<group>"; };
 		AFCB0AFB2EF30B4C007AA7E8 /* CalculatorScreen.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = CalculatorScreen.swift; sourceTree = "<group>"; };
 /* End PBXFileReference section */
 
@@ -136,6 +137,7 @@
 		A02A8C182ADE842B00A20AE6 = {
 			isa = PBXGroup;
 			children = (
+				AFAAE8462F0FCAAA006EF4C2 /* Readme.md */,
 				A02A8C232ADE842B00A20AE6 /* tip-calculator */,
 				A02A8C3A2ADE842E00A20AE6 /* tip-calculatorTests */,
 				A02A8C442ADE842E00A20AE6 /* tip-calculatorUITests */,
