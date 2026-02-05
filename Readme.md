@@ -33,3 +33,6 @@ The materials are knowledge that should be known by a 3 year old developer strug
 
 ### Training officer
 Kelvin Fok
+
+### Support
+Xcode UI Testing Cheat Sheet: https://www.hackingwithswift.com/articles/148/xcode-ui-testing-cheat-sheet
